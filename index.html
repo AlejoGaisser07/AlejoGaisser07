@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Electrónica desde cero</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="navbar">
+      <h2 class="logo">⚡ Electrónica 101</h2>
+
+      <ul class="nav-links">
+        <li><a href="#componentes">Componentes</a></li>
+        <li><a href="#ley-ohm">Ley de Ohm</a></li>
+        <li><a href="#circuitos">Circuitos</a></li>
+        <li><a href="#practicas">Prácticas</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero-content">
+      <p class="tag">Aprendé electrónica desde las bases</p>
+
+      <h1>Electrónica básica para empezar a crear</h1>
+
+      <p class="descripcion">
+        Una guía simple para entender componentes, corriente, voltaje,
+        resistencia y circuitos básicos antes de meterte en robótica.
+      </p>
+
+      <div class="botones">
+        <a href="#componentes" class="btn principal">Ver componentes</a>
+        <a href="#ley-ohm" class="btn secundario">Aprender Ley de Ohm</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+
+    <section class="section intro">
+      <h2>¿Qué es la electrónica?</h2>
+
+      <p>
+        La electrónica es el área que estudia cómo controlar el movimiento de los electrones
+        mediante componentes como resistencias, LEDs, capacitores, transistores, sensores
+        y microcontroladores.
+      </p>
+
+      <p>
+        En pocas palabras: la electrónica te permite construir sistemas que reciben energía,
+        procesan señales y producen una acción, como prender una luz, mover un motor o leer un sensor.
+      </p>
+    </section>
+
+    <section id="componentes" class="section">
+  <h2>Componentes electrónicos básicos</h2>
+
+  <p>
+    Cada componente cumple una función dentro de un circuito. Algunos limitan corriente,
+    otros almacenan energía, otros actúan como interruptores, otros convierten electricidad
+    en movimiento y otros permiten medir el entorno.
+  </p>
+
+  <div class="component-grid">
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🔋</div>
+        <div>
+          <h3>Fuente de energía</h3>
+          <span>Entrega voltaje al circuito</span>
+        </div>
+      </div>
+
+      <p>
+        Es el componente que alimenta el circuito. Puede ser una pila, batería,
+        fuente de laboratorio, cargador USB o los pines de 3.3V/5V de una placa.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitud principal:</strong> voltaje</p>
+        <p><strong>Unidad:</strong> volt, V</p>
+        <p><strong>Ejemplo:</strong> batería de 9V, pin 5V de Arduino, pin 3.3V de Raspberry Pi.</p>
+      </div>
+
+      <div class="formula-mini">
+        Energía entregada: P = V · I
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🧱</div>
+        <div>
+          <h3>Resistencia</h3>
+          <span>Limita el paso de corriente</span>
+        </div>
+      </div>
+
+      <p>
+        Una resistencia se opone al paso de la corriente. Se usa para proteger LEDs,
+        dividir voltajes, limitar corriente o ajustar señales.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitud principal:</strong> resistencia</p>
+        <p><strong>Unidad:</strong> ohmio, Ω</p>
+        <p><strong>Error común:</strong> conectar un LED directo a 5V sin resistencia.</p>
+      </div>
+
+      <div class="formula-mini">
+        V = I · R
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">💡</div>
+        <div>
+          <h3>LED</h3>
+          <span>Diodo emisor de luz</span>
+        </div>
+      </div>
+
+      <p>
+        Un LED permite el paso de corriente en un solo sentido y emite luz.
+        Tiene polaridad: ánodo positivo y cátodo negativo.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitud importante:</strong> corriente directa</p>
+        <p><strong>Uso:</strong> indicadores, iluminación, displays.</p>
+        <p><strong>Importante:</strong> casi siempre se usa con una resistencia en serie.</p>
+      </div>
+
+      <div class="formula-mini">
+        R = (Vfuente - Vled) / Iled
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">⚡</div>
+        <div>
+          <h3>Capacitor</h3>
+          <span>Almacena carga eléctrica</span>
+        </div>
+      </div>
+
+      <p>
+        Un capacitor almacena energía eléctrica durante un tiempo corto.
+        Se usa para filtrar ruido, estabilizar voltajes, crear retardos y suavizar señales.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitud principal:</strong> capacitancia</p>
+        <p><strong>Unidad:</strong> faradio, F</p>
+        <p><strong>Ejemplo:</strong> capacitores de 100 µF, 10 µF, 100 nF.</p>
+      </div>
+
+      <div class="formula-mini">
+        Q = C · V
+      </div>
+
+      <div class="formula-mini secundaria">
+        τ = R · C
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🚪</div>
+        <div>
+          <h3>Diodo</h3>
+          <span>Deja pasar corriente en un sentido</span>
+        </div>
+      </div>
+
+      <p>
+        Un diodo funciona como una válvula eléctrica: permite el paso de corriente
+        en un sentido y lo bloquea en el sentido contrario.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Uso:</strong> protección, rectificación, evitar inversión de polaridad.</p>
+        <p><strong>Ejemplo:</strong> convertir corriente alterna en corriente continua.</p>
+        <p><strong>Importante:</strong> tiene polaridad.</p>
+      </div>
+
+      <div class="formula-mini">
+        Si Vd supera el umbral, conduce
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🎚️</div>
+        <div>
+          <h3>Potenciómetro</h3>
+          <span>Resistencia variable</span>
+        </div>
+      </div>
+
+      <p>
+        Es una resistencia cuyo valor puede cambiarse girando una perilla.
+        Sirve para controlar volumen, brillo, sensibilidad o generar una señal variable.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitud principal:</strong> resistencia variable</p>
+        <p><strong>Uso:</strong> divisor de tensión ajustable.</p>
+        <p><strong>Ejemplo:</strong> controlar el brillo de un LED.</p>
+      </div>
+
+      <div class="formula-mini">
+        Vsalida = Ventrada · R2 / (R1 + R2)
+      </div>
+    </article>
+
+    <article class="component-card destacado">
+      <div class="component-header">
+        <div class="icono">🔀</div>
+        <div>
+          <h3>Transistor</h3>
+          <span>Interruptor o amplificador electrónico</span>
+        </div>
+      </div>
+
+      <p>
+        Un transistor permite controlar una corriente grande usando una corriente
+        o señal pequeña. Es clave para manejar motores, relés, LEDs potentes y señales.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Tipos comunes:</strong> BJT, MOSFET.</p>
+        <p><strong>Uso como interruptor:</strong> una señal pequeña activa una carga mayor.</p>
+        <p><strong>Ejemplo:</strong> controlar un motor desde un GPIO.</p>
+      </div>
+
+      <div class="formula-mini">
+        Ic = β · Ib
+      </div>
+
+      <div class="formula-mini secundaria">
+        P = Vce · Ic
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🧲</div>
+        <div>
+          <h3>Relé</h3>
+          <span>Interruptor controlado eléctricamente</span>
+        </div>
+      </div>
+
+      <p>
+        Un relé permite controlar circuitos de mayor voltaje o corriente usando
+        una señal pequeña. Internamente tiene una bobina y contactos mecánicos.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Uso:</strong> encender cargas externas.</p>
+        <p><strong>Ejemplo:</strong> prender una lámpara con una placa.</p>
+        <p><strong>Importante:</strong> suele requerir transistor y diodo de protección.</p>
+      </div>
+
+      <div class="formula-mini">
+        Pbobina = V · I
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">⚙️</div>
+        <div>
+          <h3>Motor DC</h3>
+          <span>Convierte electricidad en giro</span>
+        </div>
+      </div>
+
+      <p>
+        Un motor de corriente continua gira cuando se le aplica voltaje.
+        Se usa en autos robot, ventiladores, ruedas y mecanismos simples.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Magnitudes importantes:</strong> voltaje, corriente, torque y velocidad.</p>
+        <p><strong>Control:</strong> se puede controlar con PWM.</p>
+        <p><strong>Importante:</strong> no conviene conectarlo directo a un GPIO.</p>
+      </div>
+
+      <div class="formula-mini">
+        P = V · I
+      </div>
+    </article>
+
+    <article class="component-card destacado">
+      <div class="component-header">
+        <div class="icono">🤖</div>
+        <div>
+          <h3>Servomotor</h3>
+          <span>Motor con control de posición</span>
+        </div>
+      </div>
+
+      <p>
+        Un servomotor no solo gira: se posiciona en un ángulo específico.
+        Es muy usado en robótica, brazos mecánicos, dirección de autos robot y mecanismos.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Señal de control:</strong> PWM.</p>
+        <p><strong>Ángulo típico:</strong> 0° a 180°.</p>
+        <p><strong>Cables comunes:</strong> VCC, GND y señal.</p>
+      </div>
+
+      <div class="formula-mini">
+        pulso ≈ 1 ms a 2 ms
+      </div>
+
+      <div class="formula-mini secundaria">
+        1 ms → 0° | 1.5 ms → 90° | 2 ms → 180°
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">📡</div>
+        <div>
+          <h3>Sensor</h3>
+          <span>Mide algo del entorno</span>
+        </div>
+      </div>
+
+      <p>
+        Un sensor convierte una magnitud física en una señal eléctrica.
+        Puede medir luz, distancia, temperatura, humedad, movimiento o sonido.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Tipos de salida:</strong> digital o analógica.</p>
+        <p><strong>Ejemplo digital:</strong> botón, sensor de movimiento.</p>
+        <p><strong>Ejemplo analógico:</strong> potenciómetro, sensor de luz.</p>
+      </div>
+
+      <div class="formula-mini">
+        Señal eléctrica → dato medible
+      </div>
+    </article>
+
+    <article class="component-card">
+      <div class="component-header">
+        <div class="icono">🧠</div>
+        <div>
+          <h3>Microcontrolador</h3>
+          <span>El cerebro del circuito</span>
+        </div>
+      </div>
+
+      <p>
+        Es un chip o placa que puede leer entradas, ejecutar código y controlar salidas.
+        Arduino, ESP32 y Raspberry Pi Pico son ejemplos comunes.
+      </p>
+
+      <div class="mini-info">
+        <p><strong>Entradas:</strong> botones, sensores, señales.</p>
+        <p><strong>Salidas:</strong> LEDs, motores, relés, pantallas.</p>
+        <p><strong>Importante:</strong> los GPIO tienen límites de voltaje y corriente.</p>
+      </div>
+
+      <div class="formula-mini">
+        entrada → código → salida
+      </div>
+    </article>
+
+  </div>
+</section>
+
+    <section id="ley-ohm" class="section formula-section">
+      <h2>Ley de Ohm</h2>
+
+      <p>
+        La Ley de Ohm relaciona tres magnitudes fundamentales de un circuito:
+      </p>
+
+      <div class="formula-box">
+        <h3>V = I · R</h3>
+      </div>
+
+      <div class="conceptos">
+        <div>
+          <h4>V</h4>
+          <p>Voltaje o tensión. Se mide en volts.</p>
+        </div>
+
+        <div>
+          <h4>I</h4>
+          <p>Corriente. Se mide en amperes.</p>
+        </div>
+
+        <div>
+          <h4>R</h4>
+          <p>Resistencia. Se mide en ohmios.</p>
+        </div>
+      </div>
+
+      <p>
+        Si aumentás el voltaje, suele aumentar la corriente. Si aumentás la resistencia,
+        la corriente disminuye.
+      </p>
+    </section>
+
+    <section id="circuitos" class="section">
+      <h2>Tipos de circuitos</h2>
+
+      <div class="dos-columnas">
+
+        <article class="info-box">
+          <h3>Circuito en serie</h3>
+
+          <p>
+            Los componentes están conectados uno después del otro.
+            La misma corriente pasa por todos.
+          </p>
+
+          <ul>
+            <li>La corriente es igual en todos los componentes.</li>
+            <li>El voltaje se reparte.</li>
+            <li>Si un componente se corta, se apaga todo.</li>
+          </ul>
+        </article>
+
+        <article class="info-box">
+          <h3>Circuito en paralelo</h3>
+
+          <p>
+            Los componentes están conectados en ramas diferentes.
+            Cada rama tiene su propio camino.
+          </p>
+
+          <ul>
+            <li>El voltaje es igual en cada rama.</li>
+            <li>La corriente se divide.</li>
+            <li>Si una rama falla, las otras pueden seguir funcionando.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="practicas" class="section">
+      <h2>Prácticas recomendadas</h2>
+
+      <div class="timeline">
+
+        <div class="paso">
+          <span>1</span>
+          <p>Prender un LED con una resistencia.</p>
+        </div>
+
+        <div class="paso">
+          <span>2</span>
+          <p>Usar un pulsador para prender y apagar un LED.</p>
+        </div>
+
+        <div class="paso">
+          <span>3</span>
+          <p>Controlar el brillo de un LED con PWM.</p>
+        </div>
+
+        <div class="paso">
+          <span>4</span>
+          <p>Leer un sensor y mostrar su valor.</p>
+        </div>
+
+        <div class="paso">
+          <span>5</span>
+          <p>Controlar un motor para un proyecto de robótica.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section calculadora">
+      <h2>Mini calculadora de Ley de Ohm</h2>
+
+      <p>
+        Ingresá corriente y resistencia para calcular el voltaje.
+      </p>
+
+      <div class="formulario">
+        <input type="number" id="corriente" placeholder="Corriente en A">
+        <input type="number" id="resistencia" placeholder="Resistencia en Ω">
+
+        <button id="calcular">Calcular voltaje</button>
+      </div>
+
+      <p id="resultado"></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Electrónica 101 · Hecho para aprender haciendo ⚡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
